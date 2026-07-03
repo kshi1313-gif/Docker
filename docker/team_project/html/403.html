@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>403 Forbidden</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #111827, #991b1b);
+            color: #111827;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 680px;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 42px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .code {
+            font-size: 72px;
+            font-weight: bold;
+            color: #dc2626;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            margin: 0 0 14px;
+            color: #111827;
+            font-size: 30px;
+        }
+
+        p {
+            color: #4b5563;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .box {
+            margin-top: 26px;
+            padding: 16px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 12px;
+            color: #991b1b;
+            font-size: 14px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 12px 20px;
+            background: #dc2626;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        a:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="code">403</div>
+
+        <h1>접근이 거부되었습니다</h1>
+
+        <p>
+            요청한 리소스에 접근할 권한이 없습니다.<br>
+            이 페이지는 `.htaccess`의 403 에러 페이지 설정 테스트용입니다.
+        </p>
+
+        <div class="box">
+            Test Command: curl -i http://localhost/.htaccess
+        </div>
+
+        <a href="/">메인 페이지로 이동</a>
+    </main>
+</body>
+</html>

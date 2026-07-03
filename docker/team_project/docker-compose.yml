@@ -1,0 +1,21 @@
+services:
+  apache-web:
+    image: kshi1313/apache-web:1.0
+    container_name: web-service
+    ports:
+      - "80:80"
+    environment:
+      - ERROR_403: "/403.html"
+      - ERROR_404: "/404.html"
+    volumes:
+      - apache-web-logs:/usr/local/apache2/logs
+    networks:
+      - web-net
+    restart: unless-stopped
+
+
+networks:
+  web-net:
+
+volumes:
+  apache-web-logs:

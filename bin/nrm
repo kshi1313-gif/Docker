@@ -1,0 +1,25 @@
+#!/bin/bash
+
+TMP=/tmp/tmp1
+TMP2=/tmp/tmp2
+> $TMP
+> $TMP2
+
+docker network ls | tail -n +2 > $TMP
+cat "$TMP" | while read ID NAME DRIVER SCOPE
+do
+	if [ "$NAME" != 'bridge' ] \
+		&& [ "$NAME" != 'host' ] \
+		&& [ "$NAME" != 'none' ]; then
+		echo "$NAME" >> $TMP2
+	fi
+done
+
+if [ -s "$TMP2" ] ; then
+	for net in $(cat $TMP2)
+	do
+		docker network rm $net > /dev/null 2>&1
+		echo "[  OK  ]" $net
+	done
+fi
+

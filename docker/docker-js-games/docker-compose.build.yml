@@ -1,0 +1,24 @@
+services:
+  space-shooter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GAME_DIR: games/space-shooter
+    image: kshi1313/js-space-shooter:1.0
+
+  avoid-obstacles:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GAME_DIR: games/avoid-obstacles
+    image: kshi1313/js-avoid-obstacles:1.0
+
+  jump-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GAME_DIR: games/jump-runner
+    image: kshi1313/js-jump-runner:1.0

@@ -1,0 +1,42 @@
+services:
+  space-shooter:
+    image: kshi1313/js-space-shooter:1.0
+    container_name: space-shooter
+    ports:
+      - "8081:3000"
+    volumes:
+      - space_shooter_data:/data
+    networks:
+      - game-bridge-net
+    restart: unless-stopped
+
+  avoid-obstacles:
+    image: kshi1313/js-avoid-obstacles:1.0
+    container_name: avoid-obstacles
+    ports:
+      - "8082:3000"
+    volumes:
+      - avoid_obstacles_data:/data
+    networks:
+      - game-bridge-net
+    restart: unless-stopped
+
+  jump-runner:
+    image: kshi1313/js-jump-runner:1.0
+    container_name: jump-runner
+    ports:
+      - "8083:3000"
+    volumes:
+      - jump_runner_data:/data
+    networks:
+      - game-bridge-net
+    restart: unless-stopped
+
+networks:
+  game-bridge-net:
+    driver: bridge
+
+volumes:
+  space_shooter_data:
+  avoid_obstacles_data:
+  jump_runner_data:

@@ -1,0 +1,17 @@
+services:
+  bind9:
+    image: internetsystemsconsortium/bind9:9.18
+    container_name: bind9
+    # restart: always
+    ports:
+      - "53:53"
+    volumes:
+      - /root/docker/Project/dns/bind:/etc/bind
+      - /root/docker/Project/dns/cache/bind:/var/cache/bind
+      - /root/docker/Project/dns/lib/bind:/var/lib/bind
+      - /root/docker/Project/dns/log:/var/log
+    networks:
+      - dns-net
+
+networks:
+  dns-net:

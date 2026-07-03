@@ -1,0 +1,16 @@
+# 기본 페이지 설정
+DirectoryIndex ${DIRECTORY_INDEX}
+
+# 에러 페이지 설정
+ErrorDocument 403 ${ERROR_403}
+ErrorDocument 404 ${ERROR_404}
+
+# 숨김 파일 접근 차단
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# 민감 파일 접근 차단
+<FilesMatch "\.(env|ini|log|conf|bak)$">
+    Require all denied
+</FilesMatch>
